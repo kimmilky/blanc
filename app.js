@@ -1,5 +1,5 @@
 /* ==========================================================================
-   app.js — 아린 메신저 화면 동작 (채팅 · 편지 · 설정 · 처음 설치)
+   app.js — 내 토끼 메신저 화면 동작 (채팅 · 편지 · 설정 · 처음 설치)
    데이터 읽기/쓰기는 전부 core.js 의 Core.readJSON / Core.modifyJSON 으로만.
    콘솔에 대화 내용 · 토큰 · 열쇠를 찍지 않는다.
    ========================================================================== */
@@ -9,7 +9,7 @@
     var CHAT = 'data/chat.json', CONFIG = 'data/config.json';
     var EMPTY = function () { return { chat: [], letters: {}, memory: { summary: '', upto: '' } }; };
     var DEF = {
-        ai_name: '아린', user_name: '내 사랑', ai_photo: '', timezone: 'Asia/Seoul',
+        ai_name: '내 토끼', user_name: '내 사랑', ai_photo: '', timezone: 'Asia/Seoul',
         prompt: { character: '', user: '', examples: '', rules: '', chat: '', letter: '', reply: '', photo: '' },
         models: { main: [], light: [] },
         think: { chat: 'high', letter: 'high' },
@@ -965,7 +965,7 @@
                     S.form.ai_photo ? el('button', { class: 'btn sm ghost', type: 'button', text: '프사 지우기', onclick: function () { S.form.ai_photo = ''; av.style.backgroundImage = ''; av.textContent = (S.form.ai_name || '?').slice(0, 1); updateSaveBar(); } }) : null
                 ]), file]),
                 el('div', { class: 'grid2' }, [
-                    field('AI 이름', null, textInput('ai_name', '아린')),
+                    field('AI 이름', null, textInput('ai_name', '내 토끼')),
                     field('나를 부를 이름', null, textInput('user_name', '내 사랑'))
                 ]),
                 field('시간대', '기기 시간대와 같아야 해요', tz),
