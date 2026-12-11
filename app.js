@@ -457,8 +457,8 @@
         if (toBottom) scrollBottom();
     }
 
-    function aiRow(first, content, metaNode, gap) {
-        return el('div', { class: 'row ai' + (first ? ' first' : '') + (gap ? ' gap' : '') }, [
+    function aiRow(first, content, metaNode, gap, last) {
+        return el('div', { class: 'row ai' + (first ? ' first' : '') + (last ? ' last' : '') + (gap ? ' gap' : '') }, [
             el('div', { class: 'avcol' }, first ? [avatarMini()] : []),
             el('div', { class: 'col' }, [
                 first ? el('div', { class: 'nm', text: aiName() }) : null,
@@ -491,8 +491,8 @@
             ]);
             var content = bubbleNodes(r, opt.readonly);
             var row;
-            if (r.from === 'ai') row = aiRow(first, content, meta, first && i > 0);
-            else row = el('div', { class: 'row me' + (first ? ' first' : '') + (first && i > 0 ? ' gap' : '') }, [
+            if (r.from === 'ai') row = aiRow(first, content, meta, first && i > 0, lastOf);
+            else row = el('div', { class: 'row me' + (first ? ' first' : '') + (lastOf ? ' last' : '') + (first && i > 0 ? ' gap' : '') }, [
                 el('div', { class: 'col' }, [el('div', { class: 'line' }, content.concat([meta]))])
             ]);
             row.dataset.id = r.id;
